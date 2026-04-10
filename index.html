@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer - MoraSpirit</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <h1>MoraSpirit Web Pillar</h1>
+            <p>Professional Event Countdown</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            <!-- Initial Input Section -->
+            <section id="initial-input" class="input-section">
+                <h2>Set Your Countdown</h2>
+                <div class="form-group">
+                    <label for="title-input">Event Title:</label>
+                    <input type="text" id="title-input" placeholder="Enter event title">
+                </div>
+
+                <div class="form-group">
+                    <label for="datetime-picker">Date & Time:</label>
+                    <input type="datetime-local" id="datetime-picker">
+                </div>
+
+                <div class="button-group">
+                    <button id="set-btn" class="btn btn-primary">SET</button>
+                </div>
+            </section>
+
+            <!-- Countdown Display Section -->
+            <section id="countdown-display" class="countdown-section" style="display: none;">
+                <!-- Event Info -->
+                <div class="event-info">
+                    <h2 id="event-title"></h2>
+                    <p id="event-datetime"></p>
+                </div>
+
+                <!-- Timer Blocks -->
+                <div class="timer">
+                    <div class="time-block">
+                        <span id="days">00</span>
+                        <p>Days</p>
+                    </div>
+                    <div class="time-block">
+                        <span id="hours">00</span>
+                        <p>Hours</p>
+                    </div>
+                    <div class="time-block">
+                        <span id="minutes">00</span>
+                        <p>Minutes</p>
+                    </div>
+                    <div class="time-block">
+                        <span id="seconds">00</span>
+                        <p>Seconds</p>
+                    </div>
+                </div>
+
+                <!-- Progress Circle -->
+                <div class="progress-container">
+                    <svg class="progress-circle" width="160" height="160" viewBox="0 0 160 160">
+                        <circle cx="80" cy="80" r="75" class="progress-bg"></circle>
+                        <circle cx="80" cy="80" r="75" class="progress-fill" id="progress-circle" stroke-dasharray="471.24" stroke-dashoffset="0"></circle>
+                    </svg>
+                </div>
+
+                <!-- Time Up Message -->
+                <p id="time-up" class="time-up-message" style="display: none;">Time is up!</p>
+
+                <!-- Action Buttons -->
+                <div class="button-group">
+                    <button id="reset-btn" class="btn btn-secondary">Reset</button>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>Powered by MoraSpirit</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

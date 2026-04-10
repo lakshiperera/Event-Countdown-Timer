@@ -1,0 +1,571 @@
+/* ========================================
+   Modern Sport-Style Design
+   Colors: Black, Ash (Gray), Blue, White
+   ======================================== */
+
+/* Color Palette */
+:root {
+    --primary-black: #1a1a1a;
+    --primary-white: #ffffff;
+    --primary-blue: #0066cc;
+    --accent-blue: #0052a3;
+    --ash-dark: #404040;
+    --ash-light: #f5f5f5;
+    --ash-medium: #888888;
+}
+
+/* ========================================
+   General Styles
+   ======================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-image: url('sports-theme-background-material-image_944423.jpg');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    color: var(--primary-black);
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    position: relative;
+}
+
+/* Semi-transparent overlay for readability */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(26, 26, 26, 0.5);
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Ensure content appears above overlay */
+body > * {
+    position: relative;
+    z-index: 2;
+}
+
+/* ========================================
+   Header
+   ======================================== */
+
+.header {
+    background-color: rgba(26, 26, 26, 0.85);
+    color: var(--primary-white);
+    padding: 15px 20px;
+    text-align: center;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.5);
+    flex-shrink: 0;
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+.header-content h1 {
+    font-size: 1.8em;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    margin: 5px 0;
+}
+
+.header-content p {
+    font-size: 0.75em;
+    color: var(--ash-medium);
+    margin: 0;
+}
+
+/* ========================================
+   Main Content
+   ======================================== */
+
+.main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 100%;
+    max-width: 700px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ========================================
+   Section Styles
+   ======================================== */
+
+.input-section {
+    background-color: var(--primary-white);
+    padding: 25px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+}
+
+.countdown-section {
+    background-color: var(--primary-white);
+    padding: 25px 20px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+h2 {
+    font-size: 1.5em;
+    font-weight: 800;
+    color: var(--primary-black);
+    margin-bottom: 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+/* ========================================
+   Form Styles
+   ======================================== */
+
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+label {
+    display: block;
+    font-weight: 700;
+    font-size: 0.9em;
+    color: var(--primary-black);
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+}
+
+input[type="text"],
+input[type="datetime-local"] {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--ash-dark);
+    border-radius: 5px;
+    background-color: var(--ash-light);
+    color: var(--primary-black);
+    font-size: 0.95em;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+input[type="text"]:focus,
+input[type="datetime-local"]:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    background-color: var(--primary-white);
+    box-shadow: 0 0 0 4px rgba(0, 102, 204, 0.1);
+}
+
+/* ========================================
+   Button Styles
+   ======================================== */
+
+.button-group {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.btn {
+    padding: 12px 30px;
+    font-size: 0.95em;
+    font-weight: 700;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    transition: all 0.3s ease;
+    min-width: 120px;
+}
+
+.btn-primary {
+    background-color: var(--primary-blue);
+    color: var(--primary-white);
+    box-shadow: 0 4px 12px rgba(0, 102, 204, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--accent-blue);
+    box-shadow: 0 6px 16px rgba(0, 102, 204, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-primary:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background-color: var(--ash-dark);
+    color: var(--primary-white);
+    box-shadow: 0 4px 12px rgba(64, 64, 64, 0.3);
+}
+
+.btn-secondary:hover {
+    background-color: var(--primary-black);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.4);
+    transform: translateY(-2px);
+}
+
+.btn-secondary:active {
+    transform: translateY(0);
+}
+
+/* ========================================
+   Event Info
+   ======================================== */
+
+.event-info {
+    text-align: center;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid var(--primary-blue);
+}
+
+#event-title {
+    font-size: 1.6em;
+    font-weight: 900;
+    color: var(--primary-black);
+    margin-bottom: 8px;
+}
+
+#event-datetime {
+    font-size: 0.95em;
+    color: var(--ash-medium);
+    font-weight: 600;
+    letter-spacing: 0.4px;
+}
+
+/* ========================================
+   Timer Display
+   ======================================== */
+
+.timer {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin: 20px 0;
+    width: 100%;
+}
+
+.time-block {
+    background: linear-gradient(135deg, var(--primary-black) 0%, var(--ash-dark) 100%);
+    color: var(--primary-white);
+    padding: 15px 10px;
+    border-radius: 6px;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: all 0.3s ease;
+    border-left: 3px solid var(--primary-blue);
+}
+
+.time-block:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 14px rgba(0, 102, 204, 0.15);
+}
+
+.time-block span {
+    font-size: 2em;
+    font-weight: 900;
+    display: block;
+    font-family: 'Courier New', monospace;
+    letter-spacing: 1px;
+}
+
+.time-block p {
+    margin-top: 5px;
+    font-size: 0.75em;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   Progress Circle
+   ======================================== */
+
+.progress-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
+}
+
+.progress-circle {
+    width: 160px;
+    height: 160px;
+    transform: rotate(-90deg);
+}
+
+.progress-circle .progress-bg {
+    stroke: var(--ash-light);
+    stroke-width: 12;
+    fill: none;
+}
+
+.progress-circle .progress-fill {
+    stroke: var(--primary-blue);
+    stroke-width: 12;
+    fill: none;
+    stroke-dasharray: 628.3;
+    stroke-dashoffset: 0;
+    transition: stroke-dashoffset 1s linear;
+    stroke-linecap: round;
+}
+
+/* ========================================
+   Time Up Message
+   ======================================== */
+
+.time-up-message {
+    font-size: 2.2em;
+    font-weight: 900;
+    color: var(--primary-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    animation: pulse 1s ease-in-out infinite;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.6;
+    }
+}
+
+/* ========================================
+   Footer
+   ======================================== */
+
+.footer {
+    background-color: var(--primary-black);
+    color: var(--ash-medium);
+    text-align: center;
+    padding: 12px 20px;
+    font-weight: 600;
+    font-size: 0.85em;
+    flex-shrink: 0;
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+
+@media (max-width: 900px) {
+    .header-content h1 {
+        font-size: 1.6em;
+    }
+
+    .header-content p {
+        font-size: 0.7em;
+    }
+
+    .timer {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 8px;
+    }
+
+    .time-block span {
+        font-size: 1.6em;
+    }
+
+    .progress-circle {
+        width: 140px;
+        height: 140px;
+    }
+
+    .time-up-message {
+        font-size: 2em;
+        min-height: 90px;
+    }
+}
+
+@media (max-width: 600px) {
+    .header-content h1 {
+        font-size: 1.4em;
+        letter-spacing: 1px;
+    }
+
+    .input-section,
+    .countdown-section {
+        padding: 20px 15px;
+    }
+
+    h2 {
+        font-size: 1.25em;
+    }
+
+    .timer {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 8px;
+    }
+
+    .time-block {
+        padding: 12px 8px;
+    }
+
+    .time-block span {
+        font-size: 1.5em;
+    }
+
+    .time-block p {
+        font-size: 0.65em;
+    }
+
+    #event-title {
+        font-size: 1.3em;
+    }
+
+    #event-datetime {
+        font-size: 0.85em;
+    }
+
+    .btn {
+        min-width: 110px;
+        padding: 11px 22px;
+        font-size: 0.85em;
+    }
+
+    .button-group {
+        gap: 8px;
+    }
+
+    .progress-circle {
+        width: 130px;
+        height: 130px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    label {
+        font-size: 0.8em;
+    }
+
+    input[type="text"],
+    input[type="datetime-local"] {
+        padding: 10px 12px;
+        font-size: 0.9em;
+    }
+
+    .time-up-message {
+        font-size: 1.7em;
+        min-height: 80px;
+        letter-spacing: 1.5px;
+    }
+}
+
+@media (max-width: 400px) {
+    .header-content h1 {
+        font-size: 1.2em;
+    }
+
+    .main {
+        padding: 10px 15px;
+    }
+
+    .input-section,
+    .countdown-section {
+        padding: 15px 12px;
+    }
+
+    h2 {
+        font-size: 1.1em;
+        margin-bottom: 15px;
+    }
+
+    .timer {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 6px;
+    }
+
+    .time-block {
+        padding: 10px 6px;
+    }
+
+    .time-block span {
+        font-size: 1.3em;
+    }
+
+    .time-block p {
+        font-size: 0.6em;
+        margin-top: 3px;
+    }
+
+    #event-title {
+        font-size: 1.1em;
+        margin-bottom: 5px;
+    }
+
+    #event-datetime {
+        font-size: 0.8em;
+    }
+
+    .event-info {
+        margin-bottom: 15px;
+        padding-bottom: 10px;
+    }
+
+    .progress-circle {
+        width: 110px;
+        height: 110px;
+    }
+
+    .progress-circle  {
+    width: 110px;
+    height: 110px;
+    transform: rotate(-90deg);
+    transform-origin: 50% 50%;
+}
+    .progress-bg,
+    .progress-circle .progress-fill {
+        stroke-width: 8;
+    }
+
+    .btn {
+        min-width: 100px;
+        padding: 10px 18px;
+        font-size: 0.8em;
+    }
+
+    .time-up-message {
+        font-size: 1.4em;
+        min-height: 70px;
+        letter-spacing: 1.2px;
+    }
+}
